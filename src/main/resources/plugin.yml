@@ -1,0 +1,17 @@
+name: InvSee
+version: 1.0.0
+main: pl.invsee.InvSeePlugin
+api-version: "1.21"
+description: Podglad i edycja ekwipunku graczy (/invsee)
+commands:
+  invsee:
+    description: Otwiera ekwipunek gracza z mozliwoscia edycji
+    usage: /invsee <gracz>
+    permission: invsee.use
+permissions:
+  invsee.use:
+    description: Podglad ekwipunku
+    default: op
+  invsee.edit:
+    description: Edycja ekwipunku (itemy, armor, offhand, crafting)
+    default: op
