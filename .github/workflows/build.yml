@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Build
+        run: mvn -B package
+
+      - name: Publish release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: InvSee (latest build)
+          body: Automatyczny build z gałęzi main. Pobierz plik InvSee-1.0.0.jar i wrzuć do plugins/.
+          files: target/InvSee-1.0.0.jar
+          make_latest: true
